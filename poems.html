@@ -26,7 +26,6 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/113776658" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
 
-    <!-- Стили для страницы стихов -->
     <style>
         .poems-grid {
             display: grid;
@@ -73,7 +72,6 @@
             white-space: pre-wrap;
         }
 
-        /* Модальное окно для чтения */
         .poem-modal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -99,7 +97,7 @@
             overflow-y: auto;
             position: relative;
             box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            border-top: 3px solid rgba(255,255,255,0.8); /* Снежная шапка */
+            border-top: 3px solid rgba(255,255,255,0.8);
         }
         .close-btn {
             position: absolute;
@@ -139,7 +137,6 @@
             text-align: center;
         }
         
-        /* Поиск */
         .search-container {
             margin-bottom: 2rem;
             position: relative;
@@ -196,13 +193,10 @@
                 <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или тексту стихотворения...">
             </div>
 
-            <div class="poems-grid" id="poemsGrid">
-                <!-- Сюда будут загружаться стихи из JS -->
-            </div>
+            <div class="poems-grid" id="poemsGrid"></div>
         </section>
     </main>
 
-    <!-- Модальное окно -->
     <div class="poem-modal" id="poemModal">
         <div class="poem-modal-content">
             <button class="close-btn" id="closeModal">&times;</button>
@@ -236,14 +230,10 @@
         </div>
     </footer>
     
-    <!-- Скрипты -->
     <script src="js/menu.js"></script>
     <script src="js/snow.js"></script>
-    
-    <!-- Подключаем сами стихи -->
     <script src="js/poems-data.js"></script>
     
-    <!-- Логика работы страницы -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const grid = document.getElementById('poemsGrid');
@@ -254,10 +244,15 @@
             const modalDate = document.getElementById('modalDate');
             const modalText = document.getElementById('modalText');
 
-            // Функция отрисовки карточек
             function renderPoems(poemsToRender) {
                 grid.innerHTML = '';
-                poemsToRender.forEach(poem => {
+                
+                // ВОТ ТУТ МЫ ДОБАВЛЯЕМ АВТОСОРТИРОВКУ ПО АЛФАВИТУ
+                const sortedPoems = [...poemsToRender].sort((a, b) => {
+                    return a.title.localeCompare(b.title, 'ru');
+                });
+
+                sortedPoems.forEach(poem => {
                     const card = document.createElement('div');
                     card.className = 'poem-card';
                     card.innerHTML = `
@@ -270,16 +265,14 @@
                 });
             }
 
-            // Открытие модального окна
             function openModal(poem) {
                 modalTitle.textContent = poem.title;
                 modalDate.textContent = poem.date;
                 modalText.textContent = poem.text;
                 modal.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Блокируем скролл фона
+                document.body.style.overflow = 'hidden';
             }
 
-            // Закрытие
             closeModal.addEventListener('click', () => {
                 modal.classList.remove('active');
                 document.body.style.overflow = '';
@@ -292,7 +285,6 @@
                 }
             });
 
-            // Поиск
             searchInput.addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase();
                 const filtered = poemsData.filter(poem => 
@@ -302,7 +294,6 @@
                 renderPoems(filtered);
             });
 
-            // Первоначальная отрисовка
             renderPoems(poemsData);
         });
     </script>
