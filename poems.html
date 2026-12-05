@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стихи — Алан Крейн</title>
+    <meta name="description" content="Поэтический архив Алана Крейна. Стихи о жизни, любви, зиме и одиночестве.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/winter.css">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113776658', 'ym');
+
+        ym(113776658, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/113776658" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <!-- Стили для страницы стихов -->
+    <style>
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .poem-card {
+            background-color: var(--graphite);
+            border: 1px solid rgba(180, 154, 98, 0.2);
+            border-radius: 8px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .poem-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateY(-3px);
+        }
+        .poem-title {
+            font-family: var(--font-serif);
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .poem-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .poem-preview {
+            font-family: var(--font-serif);
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: pre-wrap;
+        }
+
+        /* Модальное окно для чтения */
+        .poem-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 13, 15, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+        .poem-modal.active {
+            display: flex;
+        }
+        .poem-modal-content {
+            background: var(--graphite);
+            padding: 3rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--gold);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border-top: 3px solid rgba(255,255,255,0.8); /* Снежная шапка */
+        }
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+        .close-btn:hover {
+            color: var(--gold);
+        }
+        .modal-title {
+            font-family: var(--font-serif);
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .modal-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .modal-text {
+            font-family: var(--font-serif);
+            color: var(--text-light);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            text-align: center;
+        }
+        
+        /* Поиск */
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--graphite);
+            border: 1px solid rgba(180, 154, 98, 0.3);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Алан Крейн</a>
+            <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="books.html">Книги</a></li>
+                    <li><a href="about.html">Об авторе</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="poems.html" class="active">Стихи</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" style="padding-top: 120px; padding-bottom: 5rem; max-width: 1000px;">
+            <div style="margin-bottom: 1.5rem;">
+                <a href="index.html" style="color: var(--text-muted); font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
+                    ← На главную
+                </a>
+            </div>
+
+            <h1 style="margin-bottom: 0.5rem;">Поэтический архив</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Слова, в которых остаётся часть души.</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или тексту стихотворения...">
+            </div>
+
+            <div class="poems-grid" id="poemsGrid">
+                <!-- Сюда будут загружаться стихи из JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="poem-modal" id="poemModal">
+        <div class="poem-modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-date" id="modalDate"></p>
+            <div class="modal-text" id="modalText"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="books.html">Книги</a>
+                <a href="about.html">Об авторе</a>
+                <a href="projects.html">Проекты</a>
+                <a href="poems.html">Стихи</a>
+                <a href="contacts.html">Контакты</a>
+            </div>
+            <div class="footer-contacts">
+                <a href="mailto:alancrane0810@gmail.com">alancrane0810@gmail.com</a>
+                <a href="https://www.instagram.com/alancrane.worlds" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://t.me/infinityquill06" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://stihi.ru/avtor/infinityquill" target="_blank" rel="noopener noreferrer">Стихи.ру</a>
+            </div>
+            <div>
+                <a href="https://www.donationalerts.com/r/alan_crane" target="_blank" rel="noopener noreferrer" class="footer-support-link">❤ Поддержать автора</a>
+            </div>
+            <p class="copyright">&copy; 2026 Алан Крейн. Все права защищены.</p>
+            <p class="metrika-notice">Сайт использует Яндекс Метрику для статистики посещений.</p>
+        </div>
+    </footer>
+    
+    <!-- Скрипты -->
+    <script src="js/menu.js"></script>
+    <script src="js/snow.js"></script>
+    
+    <!-- Подключаем сами стихи -->
+    <script src="js/poems-data.js"></script>
+    
+    <!-- Логика работы страницы -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('poemsGrid');
+            const searchInput = document.getElementById('searchInput');
+            const modal = document.getElementById('poemModal');
+            const closeModal = document.getElementById('closeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDate = document.getElementById('modalDate');
+            const modalText = document.getElementById('modalText');
+
+            // Функция отрисовки карточек
+            function renderPoems(poemsToRender) {
+                grid.innerHTML = '';
+                poemsToRender.forEach(poem => {
+                    const card = document.createElement('div');
+                    card.className = 'poem-card';
+                    card.innerHTML = `
+                        <h3 class="poem-title">${poem.title}</h3>
+                        <p class="poem-date">${poem.date}</p>
+                        <div class="poem-preview">${poem.text}</div>
+                    `;
+                    card.addEventListener('click', () => openModal(poem));
+                    grid.appendChild(card);
+                });
+            }
+
+            // Открытие модального окна
+            function openModal(poem) {
+                modalTitle.textContent = poem.title;
+                modalDate.textContent = poem.date;
+                modalText.textContent = poem.text;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Блокируем скролл фона
+            }
+
+            // Закрытие
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Поиск
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = poemsData.filter(poem => 
+                    poem.title.toLowerCase().includes(query) || 
+                    poem.text.toLowerCase().includes(query)
+                );
+                renderPoems(filtered);
+            });
+
+            // Первоначальная отрисовка
+            renderPoems(poemsData);
+        });
+    </script>
+</body>
+</html>

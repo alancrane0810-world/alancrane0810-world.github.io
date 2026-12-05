@@ -27,7 +27,6 @@
     <!-- /Yandex.Metrika counter -->
     
     <style>
-        /* Стили для читалки */
         .reader-container {
             background-color: var(--graphite);
             border: 1px solid rgba(180, 154, 98, 0.2);
@@ -42,7 +41,6 @@
             flex-direction: column;
             height: 450px; 
         }
-
         .reader-content {
             font-family: var(--font-serif);
             font-size: 1.1rem;
@@ -54,77 +52,21 @@
             padding-right: 0.5rem;
             margin-bottom: 1rem;
         }
-
-        /* Стилизация скроллбара */
         .reader-content::-webkit-scrollbar { width: 4px; }
         .reader-content::-webkit-scrollbar-track { background: transparent; }
         .reader-content::-webkit-scrollbar-thumb { background: rgba(180, 154, 98, 0.3); border-radius: 2px; }
-
-        .reader-content p {
-            margin-bottom: 1rem;
-            text-indent: 1.5rem;
-        }
-
-        .reader-content h3 {
-            text-align: center;
-            font-size: 1.5rem;
-            color: var(--gold);
-            margin-bottom: 1.2rem;
-            margin-top: 0.5rem;
-        }
-
-        .reader-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(180, 154, 98, 0.2);
-            flex-shrink: 0;
-        }
-
-        .reader-btn {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            padding: 0.5rem 1rem;
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .reader-btn:hover:not(:disabled) {
-            background-color: var(--gold);
-            color: var(--coal);
-        }
-
-        .reader-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .reader-page-num {
-            color: var(--text-muted);
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-        }
-
+        .reader-content p { margin-bottom: 1rem; text-indent: 1.5rem; }
+        .reader-content h3 { text-align: center; font-size: 1.5rem; color: var(--gold); margin-bottom: 1.2rem; margin-top: 0.5rem; }
+        .reader-controls { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid rgba(180, 154, 98, 0.2); flex-shrink: 0; }
+        .reader-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.5rem 1rem; font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
+        .reader-btn:hover:not(:disabled) { background-color: var(--gold); color: var(--coal); }
+        .reader-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .reader-page-num { color: var(--text-muted); font-family: var(--font-sans); font-size: 0.8rem; }
         @media (max-width: 768px) {
-            .reader-container {
-                padding: 1.5rem;
-                height: 400px;
-            }
-            .reader-content {
-                font-size: 1rem;
-            }
-            .reader-controls {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .reader-btn {
-                width: 100%;
-            }
+            .reader-container { padding: 1.5rem; height: 400px; }
+            .reader-content { font-size: 1rem; }
+            .reader-controls { flex-direction: column; gap: 1rem; }
+            .reader-btn { width: 100%; }
         }
     </style>
 </head>
@@ -141,6 +83,7 @@
                     <li><a href="books.html" class="active">Книги</a></li>
                     <li><a href="about.html">Об авторе</a></li>
                     <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="poems.html">Стихи</a></li>
                     <li><a href="contacts.html">Контакты</a></li>
                 </ul>
             </nav>
@@ -176,107 +119,81 @@
                         <div class="store-group">
                             <h3>Купить</h3>
                             <div class="btn-list">
-                                <a href="https://a.co/d/hiRwBQ3" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на Amazon">Amazon</a>
-                                <a href="https://www.litres.ru/book/alan-kreyn/vniz-po-relsam-72211048/" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на ЛитРес">ЛитРес</a>
-                                <a href="https://ozon.ru/t/sx3Ayc2" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на Ozon">Ozon</a>
-                                <a href="https://ridero.ru/books/vniz_po_relsam/" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на Ridero">Ridero</a>
-                                <a href="https://www.wildberries.kg/catalog/460842854/detail.aspx" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на Wildberries">Wildberries</a>
-                                <a href="https://market.yandex.ru/cc/7A5gho" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Купить «Вниз по рельсам» на Яндекс Маркет">Яндекс Маркет</a>
+                                <a href="https://a.co/d/hiRwBQ3" target="_blank" rel="noopener noreferrer" class="btn">Amazon</a>
+                                <a href="https://www.litres.ru/book/alan-kreyn/vniz-po-relsam-72211048/" target="_blank" rel="noopener noreferrer" class="btn">ЛитРес</a>
+                                <a href="https://ozon.ru/t/sx3Ayc2" target="_blank" rel="noopener noreferrer" class="btn">Ozon</a>
+                                <a href="https://ridero.ru/books/vniz_po_relsam/" target="_blank" rel="noopener noreferrer" class="btn">Ridero</a>
+                                <a href="https://www.wildberries.kg/catalog/460842854/detail.aspx" target="_blank" rel="noopener noreferrer" class="btn">Wildberries</a>
+                                <a href="https://market.yandex.ru/cc/7A5gho" target="_blank" rel="noopener noreferrer" class="btn">Яндекс Маркет</a>
                             </div>
                         </div>
-
                         <div class="store-group">
                             <h3>Читать</h3>
                             <div class="btn-list">
-                                <a href="https://books.yandex.ru/books/QeeJxBch" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Читать «Вниз по рельсам» на Яндекс Книги">Яндекс Книги</a>
+                                <a href="https://books.yandex.ru/books/QeeJxBch" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Яндекс Книги</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ЧИТАЛКА -->
             <div id="fragment-section" class="video-promo-container">
                 <h2 style="text-align: center; margin-bottom: 1rem;">Читать фрагмент</h2>
                 <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Пролог и первая глава</p>
                 
                 <div class="reader-container">
                     <div class="reader-content" id="reader-text">
-                        
-                        <!-- СТРАНИЦА 1 -->
                         <div class="reader-page" id="page-1">
                             <h3>Пролог</h3>
                             <p>Лера давно носила силу, как броню.</p>
                             <p>После гибели мужа её жизнь обернулась бесконечным серым тоннелем, где каждый день терял очертания и смысл. Обыденные радости — аромат чая, мелодия радио, дуновение ветра — превратились в пепел. В зеркале она видела лишь бледную тень себя прежней: глаза потухли, как звёзды в ненастье, движения стали механическими, будто кукольными. Смерть, однажды забрав любимого, продолжала ежедневно отщипывать куски от её души — медленно, без пощады.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 2 -->
                         <div class="reader-page" id="page-2" style="display: none;">
                             <p>Первые месяцы проходили в вязком тумане отчаяния. Каждый рассвет требовал неимоверных усилий — не ради счастья, а чтобы просто подняться, сделать вдох, существовать. Слова сочувствия близких звучали фальшиво — будто звенящие осколки стекла в пустоте. Мир мчался вперёд, оставив её на обочине — в дне трагедии, в последнем взгляде, в телефонном звонке, перечеркнувшем всю её прежнюю судьбу.</p>
                             <p>Предложение обратиться к психотерапевту она отвергла с гордостью раненого зверя. Внутри неё жила убеждённость: справиться с болью — её личная, святая обязанность. Ради памяти. Ради любви, что всё ещё горела внутри, как неугасимая лампада. Ради прошлого, ставшего тяжёлым якорем. Но боль не уходила. Она лишь меняла форму — становилась змеиным ядом, что с каждым ударом сердца отравлял её изнутри.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 3 -->
                         <div class="reader-page" id="page-3" style="display: none;">
                             <p>И вот, обессилев, Лера сдалась. Впервые переступила порог кабинета психотерапевта — села, словно приговорённая, молча сжимая заледеневшие пальцы. Тогда она поняла: у боли нет лица и голоса, но у неё есть эхо — всепоглощающее, которому можно дать имя. Сеанс за сеансом она училась говорить, выпуская на волю крик души. А затем — слушать. Слушать других. И в этом слушании она впервые нашла спасение.</p>
                             <p>Прошло два года, как в миг. Теперь Лера — сама психотерапевт, вселяющая надежду. Её работа стала не просто профессией — она была убежищем. За чужими историями она прятала своё собственное горе. Слушая, как рушатся жизни других, она будто глушила голос своей боли. Помогая пациентам, отчаянно пыталась убедить себя, что уже исцелена.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 4 -->
                         <div class="reader-page" id="page-4" style="display: none;">
                             <p>Она внимала чужим исповедям: о распавшихся семьях, утраченных детях, обжигающем одиночестве. Эти рассказы проходили сквозь неё, как тени, оставляя след — но не пробивая ту неприступную броню, которую она сама выстроила вокруг сердца. Камень за камнем. Улыбка за улыбкой.</p>
                             <p>Но за маской профессионализма всё ещё жила женщина, не простившая себе одно роковое утро. Женщина, которая каждую ночь слышала эхо голоса, навсегда замолкшего в этом мире.</p>
                             <p>Лера не была сломлена. Но и целой себя назвать не могла. В её душе зияла трещина, которую она тщетно пыталась залатать.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 5 -->
                         <div class="reader-page" id="page-5" style="display: none;">
                             <p>И именно тогда, когда ей казалось, что она научилась жить с этим хаосом, в её жизни появился новый пациент.</p>
                             <p><strong>Андрей.</strong></p>
                             <p>С виду — обычный мужчина. Один из многих. Переживший болезненный развод. Надломленный, но держащийся из последних сил. Но в его глазах было нечто такое, от чего внутри Леры болезненно дрогнуло. Это был не просто очередной пациент. Это было зеркало. Отголосок её собственной, невысказанной боли. Человек, в чьей тишине звучала трагедия, которую она знала наизусть.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 6 -->
                         <div class="reader-page" id="page-6" style="display: none;">
                             <p>Она не могла даже представить, как эта встреча перевернёт её жизнь. Не догадывалась, что их терапевтические беседы перерастут в нечто большее. Что их души, двигавшиеся по параллельным рельсам, однажды столкнутся на перекрёстке судьбы.</p>
                             <p>И начнётся история, которую никто из них не мог предвидеть. История, написанная слезами, надеждой — и исцеляющей силой любви.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 7 (ГЛАВА 1) -->
                         <div class="reader-page" id="page-7" style="display: none;">
                             <h3>Глава 1. Новый клиент</h3>
                             <p>Андрей пришёл к Лере по рекомендации коллеги. Запись затерялась между двумя изматывающими сессиями, выжимавшими из неё остатки сил. Она скользнула взглядом по анкете: имя, возраст, сухая ремарка — «развод, эмоциональная лабильность». Банальность. Тысячи таких историй — словно штампы на пожелтевшей бумаге жизни.</p>
                             <p>Но когда он переступил порог, Лера нутром ощутила: это будет не просто визит к врачу.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 8 -->
                         <div class="reader-page" id="page-8" style="display: none;">
                             <p>Он возвышался над ней, как древний дуб над хрупкой травинкой. Одет в простую броню — тёмные джинсы и свитер, протёртый на локтях, будто от долгих молитв о былом. В его походке звучала не телесная усталость — душевная, тягучая, как ил, оседающий на дне колодца.</p>
                             <p>Он присел на краешек кресла, будто боялся пустить корни. Взгляд блуждал: сперва зацепился за окно, затем, нехотя, опустился на неё. Томительная пауза. Глубокий вдох — как будто выдавливал из себя остатки надежды. И всё.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 9 -->
                         <div class="reader-page" id="page-9" style="display: none;">
                             <p>Лера взглянула внимательнее. Лицо — ничем не примечательное, словно холст, на котором ещё не написана картина судьбы. Но глаза… В них плескалось нечто — глухой зов, будто эхо из старого колодца. Не просто боль — беззвучная мольба о сочувствии. И страх разоблачения. Как когда-то у неё самой.</p>
                             <p>Это испугало. Будто отражение в мутном зеркале прошлого.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 10 -->
                         <div class="reader-page" id="page-10" style="display: none;">
                             <p>— Добрый день, — произнесла она мягко, почти шёпотом. — Я Лера. Здесь можно говорить обо всём. Или молчать, если нужно. Не спешите. Пусть слова зреют, как плоды на ветках.</p>
                             <p>Он едва заметно кивнул. Плечи напряжены. Руки вцепились друг в друга, словно хватались за край утеса. Сидел, как обвиняемый, потерянный в лабиринте собственных мыслей.</p>
                             <p>Минута. Другая. Он молчал. И Лера не торопила. Первое молчание — часто самое красноречивое.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 11 -->
                         <div class="reader-page" id="page-11" style="display: none;">
                             <p>— Я не люблю говорить, — выдохнул он, словно голос заскрипел после долгого молчания. — Но мне сказали… надо попробовать.</p>
                             <p>— Уже хорошо, что вы пришли, — отозвалась она. — Это значит, вы всё ещё держите в себе надежду. Или хотя бы жажду объяснений. Иногда это важнее.</p>
                             <p>Он усмехнулся криво. Горько.</p>
                             <p>— Я просто больше так не могу. Вроде живу, дышу. А внутри — всё выжжено. Пепел и пустота.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 12 -->
                         <div class="reader-page" id="page-12" style="display: none;">
                             <p>Лера сжала пальцы. Эти слова… как будто она вырвала их когда-то сама. Только рядом тогда не было никого, кто был бы готов их услышать.</p>
                             <p>— Что умерло? — осторожно спросила она.</p>
@@ -285,8 +202,6 @@
                             <p>Комната погрузилась в тишину. Даже воздух стал плотнее.</p>
                             <p>Лера ощутила, как в её броне появилась трещина. Не разрушение — но дрожь. Он не искал спасения. Он просто хотел, чтобы его боль признали реальной.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 13 -->
                         <div class="reader-page" id="page-13" style="display: none;">
                             <p>— Расскажите, — тихо сказала она. — С чего началась эта буря?</p>
                             <p>Он закрыл глаза. Вздохнул.</p>
@@ -295,8 +210,6 @@
                             <p>— А потом узнал, что она… давно ушла. Внутренне. К другому. А я… просто зажмурился. Не хотел видеть гниль.</p>
                             <p>Он отвернулся к окну.</p>
                         </div>
-
-                        <!-- СТРАНИЦА 14 -->
                         <div class="reader-page" id="page-14" style="display: none;">
                             <p>Лера ощутила, как тяжесть осела в груди. Предательство, любовь, утрата — ей это знакомо. Но в его голосе звучало нечто большее. Бездна.</p>
                             <p>— Это было самое тяжёлое? — мягко спросила она.</p>
@@ -306,7 +219,6 @@
                             <p>Он говорил её словами. Будто читал по её внутренней ране. Он чувствовал её боль. И она — его.</p>
                             <p>— Вы не тень, Андрей, — сказала Лера, прямо глядя ему в глаза. — Вы потеряли свет. Это не одно и то же.</p>
                         </div>
-
                     </div>
 
                     <div class="reader-controls">
@@ -345,6 +257,7 @@
                 <a href="books.html">Книги</a>
                 <a href="about.html">Об авторе</a>
                 <a href="projects.html">Проекты</a>
+                <a href="poems.html">Стихи</a>
                 <a href="contacts.html">Контакты</a>
             </div>
             <div class="footer-contacts">
@@ -360,12 +273,8 @@
             <p class="metrika-notice">Сайт использует Яндекс Метрику для статистики посещений.</p>
         </div>
     </footer>
-    
-    <!-- Скрипты -->
     <script src="js/menu.js"></script>
     <script src="js/snow.js"></script>
-
-    <!-- СКРИПТ ПЕРЕЛИСТЫВАНИЯ -->
     <script>
         let currentPage = 1;
         const totalPages = 14;
@@ -380,28 +289,17 @@
                 if(page) page.style.display = 'none';
             }
             document.getElementById('page-' + currentPage).style.display = 'block';
-            
             readerContent.scrollTop = 0;
-
             btnPrev.disabled = (currentPage === 1);
             btnNext.disabled = (currentPage === totalPages);
             pageIndicator.textContent = `Страница ${currentPage} из ${totalPages}`;
         }
-
         btnPrev.addEventListener('click', () => {
-            if (currentPage > 1) {
-                currentPage--;
-                updateReader();
-            }
+            if (currentPage > 1) { currentPage--; updateReader(); }
         });
-
         btnNext.addEventListener('click', () => {
-            if (currentPage < totalPages) {
-                currentPage++;
-                updateReader();
-            }
+            if (currentPage < totalPages) { currentPage++; updateReader(); }
         });
-
         updateReader();
     </script>
 </body>
