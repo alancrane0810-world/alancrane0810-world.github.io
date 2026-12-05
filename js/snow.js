@@ -11,9 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.style.pointerEvents = 'none';
     canvas.style.zIndex = '1'; 
     
-    // МАСКА: обрывает снег прямо над сугробом (не доходя до подвала)
-    canvas.style.maskImage = 'linear-gradient(to bottom, black calc(100% - 450px), transparent calc(100% - 400px))';
-    canvas.style.webkitMaskImage = 'linear-gradient(to bottom, black calc(100% - 450px), transparent calc(100% - 400px))';
+    // ВОТ ГЛАВНОЕ ИЗМЕНЕНИЕ: Привязываем маску к низу ДОКУМЕНТА, а не экрана.
+    // Теперь снег будет идти по всей длине страницы, а исчезать ровно над сугробом.
+    canvas.style.maskImage = 'linear-gradient(to bottom, black calc(100% - 150px), transparent 100%)';
+    canvas.style.webkitMaskImage = 'linear-gradient(to bottom, black calc(100% - 150px), transparent 100%)';
     
     document.body.prepend(canvas);
 
