@@ -1,0 +1,92 @@
+/* ================= ЗИМНЕЕ ОФОРМЛЕНИЕ (V11 ФИНАЛ) ================= */
+
+/* 1. Морозный отблеск на логотипе */
+.logo {
+    text-shadow: 0 0 15px rgba(180, 215, 255, 0.4), 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* 2. Блеск на кнопках */
+.btn:hover {
+    box-shadow: 0 0 20px rgba(180, 154, 98, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 3. ЗИМНИЙ ФОН ДЛЯ ГЛАВНОГО ЭКРАНА (HERO) */
+.hero {
+    background-image: 
+        linear-gradient(to right, rgba(13, 13, 15, 0.9) 0%, rgba(13, 13, 15, 0.4) 50%, rgba(13, 13, 15, 0.8) 100%),
+        url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(180, 154, 98, 0.2);
+}
+
+/* 4. ФОТО (теперь рамка уже внутри картинки) */
+.hero-image {
+    position: relative;
+    display: inline-block;
+}
+
+.portrait-img {
+    position: relative;
+    z-index: 5;
+    /* Красивая тень и легкое скругление, чтобы фото выделялось на фоне */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.9), 0 0 20px rgba(180, 215, 255, 0.1) !important; 
+    border-radius: 6px; 
+}
+
+/* 5. Сугроб внизу (картинка) */
+main {
+    position: relative;
+    padding-bottom: 100px;
+}
+
+main::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+    z-index: 5;
+    background-image: url('../images/snow-edge.png');
+    background-size: 100% 100%;
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 -5px 15px rgba(0,0,0,0.6));
+}
+
+/* 6. Слияние с подвалом */
+.site-footer {
+    border-top: none; 
+    padding-top: 2rem; 
+    background-color: var(--coal);
+}
+
+/* 7. Снег на карточках (Айранор, Стихи.ру, книги) */
+.project-card, .container > div[style*="border-left: 3px solid var(--gold)"] {
+    position: relative;
+}
+
+.project-card::before, 
+.container > div[style*="border-left: 3px solid var(--gold)"]::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 10%;
+    width: 80%;
+    height: 12px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.95) 0%, rgba(200,210,220,0.5) 40%, transparent 75%);
+    border-radius: 50%;
+    filter: blur(1.5px);
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* АДАПТИВ ПОД МОБИЛЬНЫЕ */
+@media (max-width: 768px) {
+    main { padding-bottom: 60px; }
+    main::after { height: 70px; }
+}
